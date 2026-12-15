@@ -1,44 +1,56 @@
-// src/api.js
-const BASE_URL = "http://localhost:5000/api";
+const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000/api";
 
-// Register user
-export const registerUser = async (data) => {
-  const res = await fetch(`${BASE_URL}/auth/register`, {
+async function request(path, options = {}) {
+  let response;
+
+  try {
+    response = await fetch(`${BASE_URL}${path}`, options);
+  } catch (_error) {
+    throw new Error("Could not reach the server. Check that the backend is running.");
+  }
+
+  let data = {};
+  try {
+    data = await response.json();
+  } catch (_error) {
+    data = {};
+  }
+
+  if (!response.ok) {
+    throw new Error(data.message || `Request failed with status ${response.status}`);
+  }
+
+  return data;
+}
+
+const jsonHeaders = { "Content-Type": "application/json" };
+
+export const registerUser = (data) =>
+  request("/auth/register", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: jsonHeaders,
     body: JSON.stringify(data),
   });
-  return res.json();
-};
 
-// Login user
-export const loginUser = async (data) => {
-  const res = await fetch(`${BASE_URL}/auth/login`, {
+export const loginUser = (data) =>
+  request("/auth/login", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: jsonHeaders,
     body: JSON.stringify(data),
   });
-  return res.json();
-};
 
-// Add Task
-export const addTask = async (title, token) => {
-  const res = await fetch(`${BASE_URL}/tasks`, {
+export const addTask = (title, token) =>
+  request("/tasks", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
+      ...jsonHeaders,
       Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({ title }),
   });
-  return res.json();
-};
 
-// Get Tasks
-export const getTasks = async (token) => {
-  const res = await fetch(`${BASE_URL}/tasks`, {
+export const getTasks = (token) =>
+  request("/tasks", {
     method: "GET",
     headers: { Authorization: `Bearer ${token}` },
   });
-  return res.json();
-};

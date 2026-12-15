@@ -1,15 +1,25 @@
 # Task Manager
 
-A full-stack task management application with a React frontend and a Node.js/Express API backed by MongoDB.
+A simple full-stack task manager with user registration, login, and a personal task list. The frontend is built with React, and the API uses Express and MongoDB.
 
-## Stack
+## Features
 
-- Frontend: React
-- Backend: Node.js, Express
-- Database: MongoDB with Mongoose
-- Authentication: JSON Web Tokens and bcrypt password hashing
+- Create an account and log in.
+- Store passwords as bcrypt hashes.
+- Issue a JWT after successful registration or login.
+- Create tasks for the signed-in user.
+- Retrieve only the signed-in user's tasks.
+- Show loading and request errors in the frontend.
 
-## Repository Structure
+## Tech stack
+
+- React and React Router
+- Node.js and Express
+- MongoDB and Mongoose
+- JSON Web Tokens
+- bcryptjs
+
+## Project structure
 
 ```text
 task-manager/
@@ -25,33 +35,37 @@ task-manager/
 └── .env.example
 ```
 
-## Prerequisites
+## Requirements
 
-- Node.js 22.9+ (for the built-in `--env-file-if-exists` option)
-- MongoDB running locally or a MongoDB connection string
+- Node.js 22.9 or newer
 - npm
+- A local MongoDB server or MongoDB connection URI
 
-## Setup
+## Backend setup
 
-Install backend dependencies from the repository root:
+From the repository root:
 
 ```bash
 npm install
 ```
 
-Create a local `.env` file based on `.env.example` and set a long, random JWT secret and your MongoDB URI.
+Copy `.env.example` to `.env` and set a unique, random value for `JWT_SECRET`. Set `MONGODB_URI` to your MongoDB connection string.
 
-Start the backend:
+Start the API:
 
 ```bash
 npm start
 ```
 
-The API listens on port 5000 by default. A health endpoint is available at `http://localhost:5000/api/health`.
+The API uses port 5000 by default. Check that it is running at:
 
-## Frontend
+```text
+http://localhost:5000/api/health
+```
 
-Install and run the React frontend in a separate terminal:
+## Frontend setup
+
+Open a second terminal:
 
 ```bash
 cd frontend
@@ -59,22 +73,28 @@ npm install
 npm start
 ```
 
-## API Routes
+The frontend uses `http://localhost:5000/api` by default. To use another API address, set `REACT_APP_API_URL` before starting or building the frontend.
 
-| Method | Endpoint | Purpose |
+## API routes
+
+| Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/auth/register` | Create an account |
-| POST | `/api/auth/login` | Log in and receive a JWT |
-| POST | `/api/tasks` | Create a task (Bearer token required) |
-| GET | `/api/tasks` | List the signed-in user's tasks |
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | Log in and receive a token |
+| POST | `/api/tasks` | Create a task (JWT required) |
+| GET | `/api/tasks` | List the current user's tasks (JWT required) |
 
-## Environment Variables
+## Environment variables
 
-See `.env.example`. Never commit your real `.env` file or production secrets.
+| Variable | Purpose |
+|---|---|
+| `PORT` | API port (defaults to 5000) |
+| `MONGODB_URI` | MongoDB connection string |
+| `JWT_SECRET` | Secret used to sign and verify tokens |
+| `CLIENT_ORIGIN` | Optional frontend origin for CORS |
 
-## Security Notes
+Never commit your real `.env` file or production secrets.
 
-- Passwords are hashed before storage.
-- Task endpoints require a valid JWT.
-- Use a unique, high-entropy JWT secret and restrict `CLIENT_ORIGIN` in deployed environments.
-- Configure HTTPS and production-grade rate limiting before public deployment.
+## Current scope and next steps
+
+The current API supports creating and listing tasks. Editing, completing, and deleting tasks are not implemented yet. Before production use, add rate limiting, stronger request validation, HTTPS, and secure token storage.

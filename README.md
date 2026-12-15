@@ -97,4 +97,4 @@ Never commit your real `.env` file or production secrets.
 
 ## Current scope and next steps
 
-The current API supports creating and listing tasks. Editing, completing, and deleting tasks are not implemented yet. Before production use, add rate limiting, stronger request validation, HTTPS, and secure token storage.
+The current API supports creating and listing tasks. Editing, completing, and deleting tasks are not implemented yet. The frontend build currently succeeds, but its legacy Create React App dependency tree still has npm security advisories. Treat this as a learning project, not a production deployment, until the frontend tooling and remaining dependency advisories are addressed. Before production use, also add rate limiting, HTTPS, and secure token storage.

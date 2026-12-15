@@ -42,6 +42,7 @@ jobs:
       - name: Build React frontend
         run: npm run build --prefix frontend
       - name: Commit lockfile updates when needed
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           if ! git diff --quiet -- frontend/package-lock.json; then
             git config user.name "github-actions[bot]"

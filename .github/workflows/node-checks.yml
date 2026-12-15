@@ -37,6 +37,8 @@ jobs:
           node-version: "22"
       - name: Refresh the lockfile metadata
         run: npm install --package-lock-only --prefix frontend
+      - name: Apply non-breaking dependency security updates
+        run: npm audit fix --package-lock-only --prefix frontend || echo "Some advisories may require a major dependency upgrade."
       - name: Install frontend dependencies from the lockfile
         run: npm ci --prefix frontend
       - name: Build React frontend

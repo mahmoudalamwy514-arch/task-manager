@@ -14,7 +14,7 @@ This is the React client for the Task Manager application.
 From this directory:
 
 ```bash
-npm install
+npm ci
 npm start
 ```
 
